@@ -1,19 +1,39 @@
 -- ~/.config/nvim/lua/user/copilot.lua
 
--- Abilita Copilot solo in modalità insert
-vim.g.copilot_no_tab_map = true
+require("copilot").setup({
 
-vim.api.nvim_set_keymap("i", "<C-J>", 'copilot#Accept("<CR>")', {
-  expr = true,
-  silent = true,
-  noremap = true,
+  -- Disabilitiamo il pannello laterale
+  panel = {
+    enabled = false,
+  },
+
+  -- Suggerimenti inline
+  suggestion = {
+    enabled = true,
+    auto_trigger = true,
+    hide_during_completion = true,
+
+    keymap = {
+      accept = "<Tab>",
+      accept_word = "<C-J>",
+      accept_line = false,
+      next = "<M-]>",
+      prev = "<M-[>",
+      dismiss = "<C-]>",
+      toggle_auto_trigger = false,
+    },
+  },
+
+  -- Next Edit Suggestions
+  -- Per il primo test lasciamo NES disabilitato.
+  nes = {
+    enabled = false,
+  },
+
+  -- Utilizziamo il server nativo
+  server = {
+    type = "binary",
+  },
+
 })
-
--- Disattiva Copilot per certi filetype (es: commit, help)
-vim.g.copilot_filetypes = {
-  ["TelescopePrompt"] = false,
-  ["neo-tree"] = false,
-  ["help"] = false,
-  ["gitcommit"] = false,
-}
 

@@ -22,7 +22,54 @@ require("lazy").setup({
   -- Development Tools
   { "stevearc/conform.nvim" },
   { "mfussenegger/nvim-lint" },
-  { "github/copilot.vim", enabled = not is_root },
+  -- { "github/copilot.vim", enabled = not is_root },
+  --{
+  --"github/copilot.vim",
+  --enabled = not is_root,
+  --config = function()
+  --  require("user.copilot")
+  --end,
+  --},
+  -- GitHub Copilot
+  {
+    "zbirenbaum/copilot.lua",
+    enabled = not is_root,
+    cmd = "Copilot",
+    event = "InsertEnter",
+    dependencies = {
+      {
+        "copilotlsp-nvim/copilot-lsp",
+        init = function()
+          vim.g.copilot_nes_debounce = 500
+        end,
+      },
+    },
+    opts = {
+      suggestion = {
+        enabled = true,
+        auto_trigger = true,
+        hide_during_completion = true,
+        keymap = {
+          accept = "<TAB>",
+          accept_word = "<C-j>",
+          next = "<M-]>",
+          prev = "<M-[>",
+          dismiss = "<C-]>",
+        },
+      },
+      nes = {
+        enabled = true,
+        keymap = {
+          accept_and_goto = "<C-g>",
+          accept = "<C-l>",
+          dismiss = "<Esc>",
+        },
+      },
+      panel = {
+        enabled = false,
+      },
+    },
+  },
   "Yggdroot/indentLine",
   "preservim/nerdcommenter",
 
@@ -32,7 +79,7 @@ require("lazy").setup({
 --    build = is_root and nil or ":TSUpdate"
 --  },
 
-  "ervandew/supertab",
+  --"ervandew/supertab",
 
   -- UI / Appearance
   "vim-airline/vim-airline",
